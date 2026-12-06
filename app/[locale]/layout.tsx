@@ -67,17 +67,39 @@ export default async function LocaleLayout({
   const messages = await getMessages();
   const t = await getTranslations({ locale, namespace: "site" });
 
-  const personSchema = {
+  const personId = `${siteConfig.url}/#person`;
+  const schema = {
     "@context": "https://schema.org",
-    "@type": "Person",
-    name: siteConfig.name,
-    jobTitle: t("jobTitle"),
-    url: siteConfig.url,
-    // Pas de champ `email` ici : le JSON-LD Person.email est la cible n°1 des
-    // scrapers et n'est lu que par des machines. Contact via le formulaire ou
-    // les profils `sameAs` ci-dessous.
-    address: { "@type": "PostalAddress", addressRegion: "Île-de-France", addressCountry: "FR" },
-    sameAs: [siteConfig.linkedin, siteConfig.github],
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": personId,
+        name: siteConfig.name,
+        jobTitle: t("jobTitle"),
+        url: siteConfig.url,
+        // Pas de champ `email` ici : le JSON-LD Person.email est la cible n°1 des
+        // scrapers et n'est lu que par des machines. Contact via le formulaire ou
+        // les profils `sameAs` ci-dessous.
+        address: { "@type": "PostalAddress", addressRegion: "Île-de-France", addressCountry: "FR" },
+        sameAs: [siteConfig.linkedin, siteConfig.github],
+      },
+      // Relie le SaaS à son fondateur, pour que les moteurs associent les deux sites.
+      {
+        "@type": "Organization",
+        "@id": "https://commandio.fr/#organization",
+        name: "Commandio",
+        url: "https://commandio.fr",
+        founder: { "@id": personId },
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        name: "photo-retouch",
+        codeRepository: "https://github.com/jlange91/photo-retouch",
+        programmingLanguage: "Python",
+        license: "https://opensource.org/licenses/MIT",
+        author: { "@id": personId },
+      },
+    ],
   };
 
   return (
@@ -85,7 +107,7 @@ export default async function LocaleLayout({
       <script
         id="ld-json"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
       />
       <NextIntlClientProvider messages={messages}>
         <SkipLink />

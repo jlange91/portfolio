@@ -145,8 +145,24 @@
   "projects": {
     "sectionTitle": "Projets clés",
     "ariaTagsLabel": "Technologies",
+    "ariaWebsiteLink": "Visiter {host}, le site de {title} (ouvre dans un nouvel onglet)",
     "ariaGithubLink": "Voir {title} sur GitHub (ouvre dans un nouvel onglet)",
     "items": {
+      "commandio": {
+        "title": "Commandio — Commande en ligne pour restaurants",
+        "context": "Projet personnel · 2026",
+        "description": "Plateforme de commande en ligne multi-restaurants. Chaque établissement a sa propre page (à emporter, livraison, sur place via QR code, réservation de table), une console pour gérer le service et peut connecter son numéro WhatsApp, dont le bot renvoie vers la page. Paiement encaissé directement par chaque restaurant via Stripe Connect, interface en français, anglais et portugais, journal fiscal chaîné pour la conformité caisse. Développé seul, de l'architecture (69 décisions documentées en ADR) au déploiement sur Scaleway. Pilote avec un restaurant d'Ivry-sur-Seine."
+      },
+      "photo-retouch": {
+        "title": "photo-retouch — Retouche photo IA en local",
+        "context": "Open source · 2026",
+        "description": "Plugin Claude Code qui retire une personne ou un objet d'une photo, efface un détail ou corrige un vêtement, avec des modèles qui tournent sur la machine : Segment Anything pour détourer, LaMa pour effacer, FLUX.2 ou SDXL pour régénérer. L'agent compare plusieurs variantes de près avant de proposer un résultat, et le fichier final garde le profil couleur, les 16 bits et l'EXIF de l'original. Installation adaptée au matériel, modèles vérifiés par SHA-256, tests en CI sur Linux, Windows et macOS."
+      },
+      "huisclos": {
+        "title": "Huis Clos — Transcription de réunions en local",
+        "context": "Projet personnel · fork open source · 2026",
+        "description": "Application macOS qui enregistre et transcrit les réunions sur l'appareil, séparation des locuteurs comprise. Fork de Meeting Transcriber (MIT), repris après une revue de sécurité : rien n'est envoyé à un LLM sans activation explicite, la CLI Claude tourne isolée et sans outils, les profils vocaux demandent un consentement. J'y ai ajouté des statistiques de conversation par participant (temps de parole, interruptions, monologues) et une bibliothèque de réunions avec recherche, lecteur synchronisé et résumé."
+      },
       "smile": {
         "title": "SMILE — Refonte CMS interne",
         "description": "Conception des maquettes Figma en autonomie et refonte technique complète du front d'un CMS interne. Déployé en production et utilisé quotidiennement par ~50 éditeurs de contenu sur 8 marchés (France, Belgique, Suisse, Espagne, Portugal, Fnac Pro)."
@@ -163,6 +179,22 @@
         "title": "Robot Pepper — Interface web",
         "description": "Interface web et cas d'usage pour le robot conversationnel Pepper de Softbank Robotics, développé au sein du Lab Innovation de la Société Générale et mis en production dans les agences bancaires."
       }
+    }
+  },
+  "recommendations": {
+    "sectionTitle": "Recommandations",
+    "sources": { "linkedin": "LinkedIn", "malt": "Malt" },
+    "ariaSourceLink": "Lire la recommandation sur {source} (ouvre dans un nouvel onglet)",
+    "writtenIn": "{lang, select, fr {rédigée en français} other {rédigée en anglais}}",
+    "ariaAuthorLink": "{name} (ouvre dans un nouvel onglet)",
+    "items": {
+      "david-dacruz": { "relation": "Travaillait au quotidien avec Julien" },
+      "yann-petitjean": { "relation": "A mené un projet JavaScript avec Julien" },
+      "dylan-merigaud": { "relation": "Collègue de Julien" },
+      "philippe-lopes-pinto": {
+        "relation": "A travaillé avec Julien dans la même équipe chez Fnac Darty"
+      },
+      "thibault-you": { "relation": "Responsable direct de Julien à la Société Générale" }
     }
   },
   "education": {

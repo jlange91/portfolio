@@ -174,7 +174,7 @@ export default function Contact() {
   const fallbackBody = formData.message || "";
 
   return (
-    <Section id="contact" number="05" title={t("sectionTitle")} alternate>
+    <Section id="contact" number="06" title={t("sectionTitle")}>
       <p ref={liveRef} aria-live="polite" aria-atomic="true" className="sr-only" />
       <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
         <motion.div
@@ -189,10 +189,7 @@ export default function Contact() {
 
           <ul role="list" className="space-y-4">
             <li>
-              <ObfuscatedEmail
-                className="flex items-center gap-3 group"
-                ariaLabel={t("ariaEmail")}
-              >
+              <ObfuscatedEmail className="flex items-center gap-3 group" ariaLabel={t("ariaEmail")}>
                 <div className="w-10 h-10 rounded-lg dark:bg-slate-800 bg-slate-100 flex items-center justify-center shrink-0 group-hover:bg-brand/10 transition-colors">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -386,7 +383,10 @@ export default function Contact() {
             >
               {/* Honeypot : hors écran, non focusable, ignoré des lecteurs d'écran.
                   Un humain ne le remplit jamais ; les bots oui → soumission rejetée côté serveur. */}
-              <div aria-hidden="true" className="absolute -left-[9999px] top-0 h-0 w-0 overflow-hidden">
+              <div
+                aria-hidden="true"
+                className="absolute -left-[9999px] top-0 h-0 w-0 overflow-hidden"
+              >
                 <label htmlFor="contact-company">Ne pas remplir ce champ</label>
                 <input
                   ref={honeypotRef}

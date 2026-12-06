@@ -1,13 +1,61 @@
 export type Project = {
   id: string;
   title: string;
-  context: string;
+  /** Company name, shown as is. Omit it to use the translated `items.<id>.context`. */
+  context?: string;
   description: string;
   tags: string[];
+  /** Source repository (GitHub), shown as an icon. */
   link?: string;
+  /** Product website, shown as a visible text link (its host name is the anchor text). */
+  website?: string;
+  /** Spans the full width of the grid. */
+  featured?: boolean;
 };
 
 export const projects: Project[] = [
+  {
+    id: "commandio",
+    title: "Commandio — Commande en ligne pour restaurants",
+    description:
+      "Plateforme multi-restaurants de commande en ligne : page de commande par établissement, console de service, bot WhatsApp, paiement Stripe Connect.",
+    tags: [
+      "TypeScript",
+      "NestJS",
+      "Next.js 16",
+      "PostgreSQL",
+      "Prisma",
+      "Stripe Connect",
+      "WhatsApp Cloud API",
+      "Playwright",
+      "Scaleway",
+    ],
+    website: "https://commandio.fr",
+    featured: true,
+  },
+  {
+    id: "photo-retouch",
+    title: "photo-retouch — Retouche photo IA en local",
+    description:
+      "Plugin Claude Code de retouche photo avec des modèles qui tournent en local : Segment Anything, LaMa, FLUX.2 / SDXL.",
+    tags: [
+      "Python",
+      "PyTorch",
+      "Claude Code",
+      "Segment Anything",
+      "LaMa",
+      "FLUX.2 / SDXL",
+      "GitHub Actions",
+    ],
+    link: "https://github.com/jlange91/photo-retouch",
+  },
+  {
+    id: "huisclos",
+    title: "Huis Clos — Transcription de réunions en local",
+    description:
+      "Enregistreur et transcripteur de réunions pour macOS, privé par défaut, avec statistiques de conversation.",
+    tags: ["Swift 6", "SwiftUI", "macOS", "WhisperKit", "Threat model"],
+  },
   {
     id: "smile",
     title: "SMILE — Refonte CMS interne",
