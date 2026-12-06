@@ -6,6 +6,7 @@ import Experience from "@/components/sections/Experience";
 import Skills from "@/components/sections/Skills";
 import Projects from "@/components/sections/Projects";
 import Education from "@/components/sections/Education";
+import Recommendations from "@/components/sections/Recommendations";
 import Contact from "@/components/sections/Contact";
 
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
@@ -21,6 +22,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         <Skills />
         <Projects />
         <Education />
+        <Recommendations />
         <Contact />
       </main>
       <Footer />

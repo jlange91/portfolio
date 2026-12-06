@@ -15,6 +15,7 @@ export default function Projects() {
       <div className="grid gap-5 sm:grid-cols-2">
         {projects.map((project, index) => {
           const title = t(`items.${project.id}.title`);
+          const context = project.context ?? t(`items.${project.id}.context`);
           return (
             <motion.article
               key={project.id}
@@ -23,15 +24,16 @@ export default function Projects() {
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.45, delay: index * 0.1, ease: "easeOut" }}
               aria-label={title}
-              className="
+              className={`
                 card-hover rounded-xl p-6
                 dark:bg-slate-800/50 bg-white
                 border dark:border-slate-700/60 border-slate-200
                 flex flex-col
-              "
+                ${project.featured ? "sm:col-span-2" : ""}
+              `}
             >
               <span className="font-mono text-xs dark:text-slate-500 text-slate-400 mb-3">
-                {project.context}
+                {context}
               </span>
 
               <div className="flex items-start justify-between gap-2 mb-3">
@@ -69,6 +71,23 @@ export default function Projects() {
               <p className="text-sm dark:text-slate-400 text-slate-600 leading-relaxed mb-4 flex-1">
                 {t(`items.${project.id}.description`)}
               </p>
+
+              {project.website && (
+                <a
+                  href={project.website}
+                  target="_blank"
+                  // Pas de `noreferrer` : le site du produit doit voir d'où viennent les visites.
+                  rel="noopener"
+                  aria-label={t("ariaWebsiteLink", {
+                    host: new URL(project.website).host,
+                    title,
+                  })}
+                  className="self-start mb-4 inline-flex items-center gap-1.5 font-mono text-sm text-accent hover:underline underline-offset-4"
+                >
+                  {new URL(project.website).host}
+                  <span aria-hidden="true">↗</span>
+                </a>
+              )}
 
               <div className="flex flex-wrap gap-1.5" role="list" aria-label={t("ariaTagsLabel")}>
                 {project.tags.map((tag) => (

@@ -145,8 +145,24 @@
   "projects": {
     "sectionTitle": "Key Projects",
     "ariaTagsLabel": "Technologies",
+    "ariaWebsiteLink": "Visit {host}, the {title} website (opens in a new tab)",
     "ariaGithubLink": "View {title} on GitHub (opens in a new tab)",
     "items": {
+      "commandio": {
+        "title": "Commandio — Online Ordering for Restaurants",
+        "context": "Personal project · 2026",
+        "description": "Multi-restaurant online ordering platform. Each restaurant gets its own page (takeaway, delivery, table ordering via QR code, table booking), a console to run the service, and can connect its own WhatsApp number, whose bot links to that page. Payments go straight to each restaurant through Stripe Connect, the interface is in French, English and Portuguese, and a hash-chained fiscal journal covers French point-of-sale compliance. Built solo, from architecture (69 decisions recorded as ADRs) to deployment on Scaleway. Piloted with a restaurant in Ivry-sur-Seine."
+      },
+      "photo-retouch": {
+        "title": "photo-retouch — Local AI Photo Retouching",
+        "context": "Open source · 2026",
+        "description": "Claude Code plugin that removes people and objects from a photo, erases distractions or fixes clothing, with models running on the user's machine: Segment Anything to select, LaMa to erase, FLUX.2 or SDXL to regenerate. The agent compares several variants up close before suggesting one, and the final file keeps the original's colour profile, 16-bit depth and EXIF. Hardware-aware installer, SHA-256-verified models, CI tests on Linux, Windows and macOS."
+      },
+      "huisclos": {
+        "title": "Huis Clos — Local Meeting Transcription",
+        "context": "Personal project · open source fork · 2026",
+        "description": "macOS app that records and transcribes meetings on-device, speaker separation included. A fork of Meeting Transcriber (MIT), taken over after a security review: nothing is sent to an LLM unless explicitly enabled, the Claude CLI runs isolated with no tools, and voice profiles require consent. I added per-participant conversation statistics (talk share, interruptions, monologues) and a meeting library with search, a synced player and summaries."
+      },
       "smile": {
         "title": "SMILE — Internal CMS Redesign",
         "description": "Autonomous Figma mockup design and complete technical front-end overhaul of an internal CMS. Deployed in production and used daily by ~50 content editors across 8 markets (France, Belgium, Switzerland, Spain, Portugal, Fnac Pro)."
@@ -163,6 +179,20 @@
         "title": "Pepper Robot — Web Interface",
         "description": "Web interface and use cases for the Pepper conversational robot by Softbank Robotics, developed within Société Générale's Innovation Lab and deployed in production in bank branches."
       }
+    }
+  },
+  "recommendations": {
+    "sectionTitle": "Recommendations",
+    "sources": { "linkedin": "LinkedIn", "malt": "Malt" },
+    "ariaSourceLink": "Read the recommendation on {source} (opens in a new tab)",
+    "writtenIn": "{lang, select, fr {written in French} other {written in English}}",
+    "ariaAuthorLink": "{name} (opens in a new tab)",
+    "items": {
+      "david-dacruz": { "relation": "Worked with Julien day to day" },
+      "yann-petitjean": { "relation": "Built a JavaScript project with Julien" },
+      "dylan-merigaud": { "relation": "Julien's colleague" },
+      "philippe-lopes-pinto": { "relation": "Worked with Julien on the same team at Fnac Darty" },
+      "thibault-you": { "relation": "Julien's direct manager at Société Générale" }
     }
   },
   "education": {
